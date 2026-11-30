@@ -4,6 +4,7 @@ import { users } from '../test-data/users'
 import { InventoryPage } from '../pages/InventoryPage';
 import { CartPage } from '../pages/CartPage';
 import { products } from '../test-data/products';
+import { CheckoutPage } from '../pages/CheckoutPage';
 
 test.describe('Shopping Cart', () => {
 
@@ -67,5 +68,30 @@ const inventoryPage = new InventoryPage(page);
     await inventoryPage.openHamburgerMenu();
     await page.getByRole('button', { name: 'Reset App State' }).click();
     await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveCount(0);
+});
+test('verify cart total calculation', async ({ page}) => {
+const inventoryPage = new InventoryPage(page);
+    await inventoryPage.addProductToCart(products.backpack.name);
+    await inventoryPage.addProductToCart(products.bikeLight.name);
+    await inventoryPage.openCart();
+    await expect(page).toHaveURL(/cart/);
+    const cartItems = page.locator('.cart_item');
+        await expect(cartItems).toHaveCount(2);
+const cartPage = new CartPage(page);
+const prices = 
+    await cartItems.locator('[data-test="inventory-item-price"]').allTextContents();
+const numericPrices = prices.map(price => parseFloat(price.replace('$', '')));
+const totalPrice = 
+    numericPrices.reduce((total, current) => total + current, 0);
+    await cartPage.proceedToCheckout();
+    await expect(page).toHaveURL(/checkout-step-one/);
+const checkoutPage = new CheckoutPage(page);
+    await checkoutPage.fillCheckoutInformation('Tomasz', 'Kaminski', '12345');
+    await checkoutPage.continue();
+    await expect(page).toHaveURL(/checkout-step-two/);
+const pageTotal = 
+    await page.locator('[data-test="subtotal-label"]').innerText();
+const numericTotal = parseFloat(pageTotal.replace('Item total: $', ''));
+    expect(numericTotal).toEqual(totalPrice);
 });
 });

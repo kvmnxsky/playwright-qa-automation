@@ -33,6 +33,7 @@ The project demonstrates practical UI testing, Page Object Model design, reusabl
 - Cart badge validation
 - Cart state persistence during navigation
 - Reset application state
+- Cart subtotal calculation validation
 ### Checkout
 - End-to-end checkout flow
 - Checkout form validation
