@@ -27,13 +27,14 @@ The project demonstrates practical UI testing, Page Object Model design, reusabl
 - Product details validation
 - Product sorting by price
 - Navigation between inventory and product details
+- Product price validation and calculations
 ### Shopping Cart
 - Add single and multiple products
 - Remove products from the cart
 - Cart badge validation
 - Cart state persistence during navigation
 - Reset application state
-- Cart subtotal calculation validation
+- Cart subtotal calculation validation 
 ### Checkout
 - End-to-end checkout flow
 - Checkout form validation
