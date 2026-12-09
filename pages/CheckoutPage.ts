@@ -17,5 +17,8 @@ export class CheckoutPage {
         getErrorMessage(): Locator {
             return this.page.locator('[data-test="error"]');
         }
+        async cancelCheckout() {
+            await this.page.getByRole('button', { name: 'Cancel'}).click();
+        }
 
 }
