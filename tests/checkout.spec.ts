@@ -88,11 +88,18 @@ test('cart items should be preserved after cancelling checkout', async ({ page }
     await cartPage.proceedToCheckout();
     await expect(page).toHaveURL(/checkout-step-one/);
     await checkoutPage.fillCheckoutInformation('Tomasz', 'Kaminski', '12345');
+    await expect(page.getByPlaceholder('First Name')).toHaveValue('Tomasz');
+
+    await expect(page.getByPlaceholder('Last Name')).toHaveValue('Kaminski');
+
+    await expect(page.getByPlaceholder('Zip/Postal Code')).toHaveValue('12345');
     await checkoutPage.continue();
     await expect(page).toHaveURL(/checkout-step-two/);
     await checkoutPage.cancelCheckout();
     await expect(page).toHaveURL(/inventory/);
     await inventoryPage.openCart();
+        await expect(page.getByRole('button', { name: 'Checkout' })
+    ).toBeVisible();
     await expect(page).toHaveURL(/cart/);
     await expect(page.locator('[data-test="inventory-item"]').locator('[data-test="inventory-item-name"]')).toHaveText(products.backpack.name);
     await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('1');
